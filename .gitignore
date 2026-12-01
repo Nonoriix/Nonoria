@@ -1,0 +1,11 @@
+# OS / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Archives locales
+*.zip
+# Secrets
+.env
+.env.*
+!.env.example

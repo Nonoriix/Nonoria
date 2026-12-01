@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211629">
+  <meta name="description" content="Nonoria — le grimoire de tes quêtes quotidiennes.">
+  <title>Nonoria — Le Grimoire des Quêtes</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Accueil Nonoria">
+        <span class="brand-mark">N</span><span><b>NONORIA</b><small>Le royaume des possibles</small></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <button class="nav-link active" data-view="home">⌂ <span>Le royaume</span></button>
+        <button class="nav-link" data-view="tasks">⚔ <span>Mes quêtes</span></button>
+        <button class="nav-link" data-view="stats">♜ <span>Chroniques & stats</span></button>
+        <button class="nav-link" data-view="about">✦ <span>À propos</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note">« Chaque grande aventure commence par un petit pas. »</div>
+        <button class="nav-link" id="installBtn" hidden>⇩ <span>Installer l'application</span></button>
+        <button class="nav-link" id="themeBtn">☾ <span>Changer l'ambiance</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+        <div><p class="eyebrow" id="dateLabel">LES CHRONIQUES DU JOUR</p><h1 id="pageTitle">Bienvenue au royaume</h1></div>
+        <div class="top-actions"><span class="status"><i></i> Grimoire sauvegardé</span><div class="avatar" title="La Gueuse de Nonoria">G</div></div>
+      </header>
+
+      <section class="view active" id="homeView">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow gold">✧ TON AVENTURE CONTINUE ✧</p>
+            <h2>À toi de jouer,<br><em>aventurière.</em></h2>
+            <p>Le royaume ne se bâtit pas en un jour. Une quête après l'autre, tu avances.</p>
+            <button class="primary-btn" id="heroAdd">＋ Ajouter une quête</button>
+          </div>
+          <div class="hero-art"><img src="assets/gueuse-nonoria.jpg" alt="La Gueuse de Nonoria, aventurière encapuchonnée"><span>LA GUEUSE</span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">⚔</span><div><small>Quêtes du jour</small><strong id="totalCount">0</strong><small class="muted">À accomplir</small></div></article>
+          <article class="stat-card"><span class="stat-icon">✧</span><div><small>Quêtes terminées</small><strong id="doneCount">0</strong><small class="muted">Belle progression</small></div></article>
+          <article class="stat-card"><span class="stat-icon">♛</span><div><small>Expérience gagnée</small><strong id="xpCount">0 XP</strong><small class="muted">Ton aventure grandit</small></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel quest-panel">
+            <div class="panel-heading"><div><p class="eyebrow">TON CARNET D'AVENTURE</p><h3>Les quêtes du jour</h3></div><button class="text-btn" data-goto="tasks">Tout afficher ↗</button></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Progression quotidienne</span><b id="progressText">0%</b></div><div class="progress"><span id="progressBar"></span></div></div>
+            <div id="homeTaskList" class="task-list"></div>
+            <div id="emptyHome" class="empty-state">Ton grimoire est encore vierge.<br>Ajoute ta première quête pour commencer !</div>
+          </section>
+          <aside class="right-column">
+            <section class="panel level-panel"><p class="eyebrow">TON DESTIN</p><div class="level-seal">I</div><h3 id="rankName">Gueuse débutante</h3><p class="muted" id="xpToNext">0 XP accumulés</p><div class="progress"><span id="levelBar"></span></div><small id="levelHint">Encore un effort pour le prochain rang.</small></section>
+            <section class="quote-panel"><span>❝</span><p>« Même la plus humble des gueuses peut changer le destin d'un royaume. »</p><small>— Les chroniques de Nonoria</small></section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="tasksView">
+        <div class="section-intro"><div><p class="eyebrow">ORGANISE TES JOURNÉES</p><h2>Le registre des quêtes</h2><p class="muted">Ajoute, trie et accomplis tes missions à ton rythme.</p></div><button class="primary-btn" id="addTaskBtn">＋ Nouvelle quête</button></div>
+        <section class="panel">
+          <div class="toolbar"><input id="searchInput" type="search" placeholder="Rechercher une quête…" aria-label="Rechercher une quête"><select id="filterCategory" aria-label="Filtrer par catégorie"><option value="all">Toutes les catégories</option><option>Formation</option><option>Administration système</option><option>Réseau</option><option>Personnel</option><option>Maison</option></select><select id="filterStatus" aria-label="Filtrer par statut"><option value="all">Tous les statuts</option><option value="todo">À faire</option><option value="done">Terminées</option></select></div>
+          <div id="taskList" class="task-list full-list"></div><div id="emptyTasks" class="empty-state">Aucune quête trouvée. Modifie tes filtres ou crée une quête.</div>
+        </section>
+      </section>
+
+      <section class="view" id="statsView">
+        <div class="section-intro"><div><p class="eyebrow">TES EXPLOITS</p><h2>Les chroniques du royaume</h2><p class="muted">Observe le chemin parcouru, une quête à la fois.</p></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">📜</span><div><small>Total des quêtes</small><strong id="statTotal">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">🏆</span><div><small>Taux de réussite</small><strong id="statRate">0%</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">✨</span><div><small>XP total</small><strong id="statXP">0</strong></div></article>
+        </div>
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">RÉPARTITION</p><h3>Quêtes par catégorie</h3></div></div><div id="categoryStats" class="category-stats"></div></section>
+      </section>
+
+      <section class="view" id="aboutView">
+        <div class="section-intro"><div><p class="eyebrow">À PROPOS DU PROJET</p><h2>Un royaume, un grimoire, un projet.</h2><p class="muted">Nonoria est une application de gestion quotidienne et un projet de portfolio orienté administration systèmes et réseaux.</p></div></div>
+        <div class="about-grid">
+          <article class="panel"><h3>🛠 Architecture technique</h3><ul class="tech-list"><li><b>Frontend</b><span>HTML5, CSS3, JavaScript vanilla</span></li><li><b>Stockage</b><span>LocalStorage du navigateur</span></li><li><b>Mode mobile</b><span>PWA et Service Worker</span></li><li><b>Serveur web</b><span>Nginx sous Alpine Linux</span></li><li><b>Conteneurisation</b><span>Docker & Docker Compose</span></li></ul></article>
+          <article class="panel"><h3>🧭 Pistes pour ton portfolio</h3><p>Ce projet permet de présenter des compétences concrètes :</p><ul><li>Déployer un service web avec Docker</li><li>Configurer Nginx et les en-têtes HTTP</li><li>Comprendre le cache et le fonctionnement hors ligne</li><li>Documenter une installation et un dépannage</li><li>Versionner un projet avec Git</li></ul><p class="muted small">Les données restent dans le navigateur : aucune authentification ni synchronisation serveur n'est configurée dans cette version.</p></article>
+        </div>
+      </section>
+
+      <footer>NONORIA <span>✦</span> Le Grimoire des Quêtes <span class="footer-right">Projet portfolio • v1.0.0</span></footer>
+    </main>
+  </div>
+
+  <dialog id="taskDialog">
+    <form method="dialog" id="taskForm">
+      <div class="dialog-head"><div><p class="eyebrow">INSCRIPTION AU GRIMOIRE</p><h2 id="dialogTitle">Nouvelle quête</h2></div><button class="close-btn" value="cancel" aria-label="Fermer">×</button></div>
+      <input type="hidden" id="taskId">
+      <label for="taskTitle">Nom de la quête</label><input id="taskTitle" maxlength="90" required placeholder="Ex. Réviser les commandes Linux">
+      <label for="taskDescription">Description (facultative)</label><textarea id="taskDescription" rows="2" placeholder="Quelques détails pour t'en souvenir…"></textarea>
+      <div class="form-row"><div><label for="taskCategory">Catégorie</label><select id="taskCategory"><option>Formation</option><option>Administration système</option><option>Réseau</option><option>Personnel</option><option>Maison</option></select></div><div><label for="taskPriority">Priorité</label><select id="taskPriority"><option value="normal">Normale</option><option value="low">Basse</option><option value="high">Urgente</option></select></div></div>
+      <label for="taskDate">Échéance</label><input id="taskDate" type="date">
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Annuler</button><button type="submit" class="primary-btn">Enregistrer la quête</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
